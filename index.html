@@ -1,0 +1,451 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship NOC Page</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Login -->
+  <div class="login-page" id="loginPage">
+    <div class="login-left">
+      <span class="badge">LPU</span>
+      <h1>Internship NOC Portal</h1>
+      <p>Apply for your internship no objection certificate, check the approval status and maintain your weekly training diary, all in one place.</p>
+      <small>Lovely Professional University - Internship Cell</small>
+    </div>
+    <div class="login-right" id="loginBox">
+      <h2 id="formTitle">Student Login</h2>
+      <p class="sub" id="formSub">Sign in with your registered email to continue.</p>
+      <form id="loginForm">
+        <div class="field" id="nameField">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" />
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="e.g. 1012345678@lpu.in" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pass-box">
+            <input type="password" id="password" placeholder="Minimum 8 characters" minlength="8" required />
+            <button type="button" id="showPass">Show</button>
+          </div>
+        </div>
+        <p class="error" id="loginError"></p>
+        <button class="btn-primary" type="submit" id="submitBtn">Sign in</button>
+      </form>
+      <p class="switch">New user? <button type="button" class="link-btn" id="switchBtn">Create an account</button></p>
+    </div>
+  </div>
+  <!-- Dashboard -->
+  <div class="app hidden" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo">L</span>
+        <div>
+          <strong>LPU</strong>
+          <small>NOC Desk</small>
+        </div>
+      </div>
+      <div class="user-box">
+        <span class="avatar" id="sideAvatar">--</span>
+        <div>
+          <strong id="sideName">Student</strong>
+          <small id="sideEmail">Not signed in</small>
+        </div>
+      </div>
+      <p class="menu-title">MENU</p>
+      <nav class="menu">
+        <button class="menu-item active" data-page="overview">&#9672; Overview</button>
+        <button class="menu-item" data-page="registration">&#43; Internship registration</button>
+        <button class="menu-item" data-page="noc">&#10003; NOC approval</button>
+        <button class="menu-item" data-page="hod">HOD approval</button>
+        <button class="menu-item" data-page="diary">&#9636; Training diary</button>
+        <button class="menu-item" data-page="completion">&#9635; Completion report</button>
+      </nav>
+      <div class="side-foot">
+        <div class="help">
+          <span>?</span>
+          <div>
+            <strong>Need help?</strong>
+            <p>Contact the Internship Cell</p>
+          </div>
+        </div>
+        <small>v1.0 - Student project</small>
+      </div>
+    </aside>
+    <button class="overlay" id="overlay"></button>
+    <main class="main">
+      <header class="topbar">
+        <button class="hamburger" id="hamburger">&#9776;</button>
+        <div>
+          <p class="eyebrow">STUDENT SERVICES</p>
+          <h3 id="pageTitle">Dashboard</h3>
+        </div>
+        <div class="top-right">
+          <span class="avatar small" id="topAvatar">--</span>
+          <span id="topName">Student</span>
+          <button class="logout" id="logoutBtn">Sign out</button>
+        </div>
+      </header>
+      <div class="content">
+        <!-- Overview -->
+        <section class="page active" id="overview">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow orange">INTERNSHIP CONTROL CENTRE</p>
+              <h2>Your internship at a glance</h2>
+              <p class="lead">Check your approval status, keep your diary updated and stay ready for the final submission.</p>
+            </div>
+            <button class="btn-primary" data-go="registration">Register internship</button>
+          </div>
+          <div class="cards">
+            <div class="card dark">
+              <span>Approval progress</span>
+              <strong id="cardProgress">0 / 4</strong>
+              <div class="bar"><i id="cardBar" style="width: 0%"></i></div>
+              <p id="cardProgressText">Not started yet</p>
+            </div>
+            <div class="card">
+              <span>Training duration</span>
+              <strong id="cardWeeks">-- <small>weeks</small></strong>
+              <p>Add start and end date in registration</p>
+            </div>
+            <div class="card">
+              <span>Diary entries</span>
+              <strong id="cardEntries">00 <small>logged</small></strong>
+              <p id="cardEntriesText">No entry added yet</p>
+            </div>
+            <div class="card">
+              <span>Next milestone</span>
+              <strong>--</strong>
+              <p>Complete your registration first</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <strong>My application journey</strong>
+              </div>
+              <div class="timeline">
+                <div class="tl-row">
+                  <span>1</span>
+                  <div><strong>Internship registration</strong><small id="tlReg">Pending</small></div>
+                </div>
+                <div class="tl-row">
+                  <span>2</span>
+                  <div><strong>Faculty review</strong><small id="tlFaculty">Not started</small></div>
+                </div>
+                <div class="tl-row">
+                  <span>3</span>
+                  <div><strong>HOD approval</strong><small id="tlHod">Not started</small></div>
+                </div>
+                <div class="tl-row">
+                  <span>4</span>
+                  <div><strong>NOC issuance</strong><small id="tlNoc">Not started</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <strong>Your checklist</strong>
+                <span id="checkCount">0 / 4</span>
+              </div>
+              <div class="check-row" id="checkReg"><span></span><div><strong>Internship registration</strong><small id="checkRegText">Not done</small></div></div>
+              <div class="check-row" id="checkGuide"><span></span><div><strong>Faculty guide selected</strong><small id="checkGuideText">Not done</small></div></div>
+              <div class="check-row" id="checkDiary"><span></span><div><strong>First diary entry</strong><small id="checkDiaryText">Not done</small></div></div>
+              <div class="check-row" id="checkCert"><span></span><div><strong>Completion certificate</strong><small id="checkCertText">Not done</small></div></div>
+            </div>
+          </div>
+          <div class="tip">
+            <span>*</span>
+            <div>
+              <strong>Small habit, big impact</strong>
+              <p>Add your diary entry every week so your final report stays easy.</p>
+            </div>
+          </div>
+        </section>
+        <!-- Internship registration -->
+        <section class="page" id="registration">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow orange">STEP 01 / REGISTRATION</p>
+              <h2>Tell us about your internship</h2>
+              <p class="lead">Fill the details from your offer letter. Nothing is saved until you press save.</p>
+            </div>
+            <span class="pill green">Not saved yet</span>
+          </div>
+          <div class="two-col wide">
+            <form class="panel" id="regForm">
+              <div class="panel-head">
+                <div>
+                  <strong>Internship details</strong>
+                  <p>Fields marked with * are required</p>
+                </div>
+                <span class="form-no">01 / 02</span>
+              </div>
+              <div class="grid2">
+                <label>Nomination / Registration number
+                  <input type="text" id="nomination" placeholder="e.g. LPU-2025-00123" />
+                </label>
+                <label>Company name *
+                  <input type="text" id="company" placeholder="Enter company name from offer letter" required />
+                </label>
+                <label>Internship role *
+                  <input type="text" id="role" placeholder="Enter your internship role" required />
+                </label>
+                <label>Monthly stipend (Rs.)
+                  <input type="number" id="stipend" min="0" placeholder="Enter amount, or leave blank if unpaid" />
+                </label>
+                <label>Internship start date *
+                  <input type="date" id="startDate" required />
+                  <small class="hint">Select the starting date of your internship</small>
+                </label>
+                <label>Internship end date *
+                  <input type="date" id="endDate" required />
+                  <small class="hint">Select the ending date of your internship</small>
+                </label>
+                <label>Work mode *
+                  <select id="mode" required>
+                    <option value="" selected disabled>Choose your work mode</option>
+                    <option value="On-site">1. On-site</option>
+                    <option value="Hybrid">2. Hybrid</option>
+                    <option value="Remote">3. Remote</option>
+                  </select>
+                </label>
+              </div>
+              <div class="drop">
+                <input type="file" id="offerFile" accept=".pdf,.doc,.docx" hidden />
+                <span class="up-icon">&#8593;</span>
+                <strong>Choose your offer letter</strong>
+                <span><button type="button" class="inline-btn" id="offerBrowse">Browse files</button> &middot; PDF, DOC, DOCX</span>
+                <small id="offerName">No file selected</small>
+              </div>
+              <div class="form-foot">
+                <span class="note">&#9673; Progress resets when you refresh the page</span>
+                <button class="btn-primary" type="submit">Save and continue &#8594;</button>
+              </div>
+            </form>
+            <aside class="panel guide">
+              <span class="guide-icon">*</span>
+              <p class="eyebrow">BEFORE YOU BEGIN</p>
+              <h4>Keep your offer letter ready</h4>
+              <p>We use your offer letter to prepare the NOC request. Company name and dates should match the document.</p>
+              <ul>
+                <li><span>&#10003;</span> Offer letter is usually a PDF</li>
+                <li><span>&#10003;</span> Dates should cover the full training period</li>
+                <li><span>&#10003;</span> Stipend can be left blank if unpaid</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+        <!-- NOC approval -->
+        <section class="page" id="noc">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow orange">STEP 02 / APPROVAL</p>
+              <h2>Your NOC approval journey</h2>
+              <p class="lead">Four steps from registration to NOC issuance. Status updates as you complete each step.</p>
+            </div>
+            <span class="pill amber" id="nocPill">Not submitted</span>
+          </div>
+          <div class="panel">
+            <div class="steps">
+              <div class="step" id="step1"><span>1</span><strong>Request submitted</strong><small id="step1Text">Pending</small></div>
+              <div class="step" id="step2"><span>2</span><strong>Faculty review</strong><small id="step2Text">Pending</small></div>
+              <div class="step" id="step3"><span>3</span><strong>HOD approval</strong><small id="step3Text">Pending</small></div>
+              <div class="step" id="step4"><span>4</span><strong>NOC issuance</strong><small id="step4Text">Locked</small></div>
+            </div>
+          </div>
+          <div class="two-col">
+            <form class="panel" id="guideForm">
+              <div class="panel-head">
+                <strong>Choose your reviewer</strong>
+              </div>
+              <label>Faculty guide *
+                <select id="facultyGuide" required>
+                  <option value="" selected disabled>Choose a faculty guide</option>
+                  <option value="Dr. Meera Kapoor">1. Dr. Meera Kapoor - School of Management</option>
+                  <option value="Dr. Rahul Verma">2. Dr. Rahul Verma - School of Computer Science</option>
+                  <option value="Dr. Ananya Iyer">3. Dr. Ananya Iyer - School of Professional Studies</option>
+                </select>
+              </label>
+              <div class="facts">
+                <div><small>REQUEST ID</small><strong id="reqId">Not assigned yet</strong></div>
+                <div><small>SUBMITTED ON</small><strong id="reqDate">Not submitted yet</strong></div>
+                <div><small>STATUS</small><strong class="orange-text" id="reqStatus">Not submitted</strong></div>
+              </div>
+              <button class="btn-primary full" type="submit">Submit request &#8594;</button>
+            </form>
+            <div class="doc">
+              <div class="doc-top">
+                <span class="seal">LPU</span>
+                <span>LOVELY PROFESSIONAL UNIVERSITY</span>
+                <b>PROVISIONAL</b>
+              </div>
+              <div class="doc-body">
+                <p class="eyebrow">NO OBJECTION CERTIFICATE</p>
+                <h4>Internship approval request</h4>
+                <p class="doc-copy">This is to certify that <strong id="docStudent">Student name</strong>, a student of Lovely Professional University, has requested permission to undertake industrial training.</p>
+                <div class="doc-grid">
+                  <span><small>NOMINATION NUMBER</small><strong id="docNomination">Not added yet</strong></span>
+                  <span><small>COMPANY</small><strong id="docCompany">Not added yet</strong></span>
+                  <span><small>ROLE</small><strong id="docRole">Not added yet</strong></span>
+                  <span><small>FACULTY GUIDE</small><strong id="docGuide">Not added yet</strong></span>
+                  <span><small>START DATE</small><strong id="docStart">Not added yet</strong></span>
+                  <span><small>END DATE</small><strong id="docEnd">Not added yet</strong></span>
+                </div>
+                <div class="sign-line">
+                  <span>Student signature</span>
+                  <span>Faculty guide signature</span>
+                </div>
+              </div>
+              <div class="doc-foot">NOC Desk - document preview</div>
+            </div>
+          </div>
+        </section>
+        <!-- HOD approval -->
+        <section class="page" id="hod">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow orange">STEP 03 / HOD APPROVAL</p>
+              <h2>HOD approval status</h2>
+              <p class="lead">After faculty review your request goes to the Head of Department for final academic review.</p>
+            </div>
+            <span class="pill amber">Waiting for faculty review</span>
+          </div>
+          <div class="two-col">
+            <div class="panel hod-card">
+              <span class="hod-num"></span>
+              <p class="eyebrow">HOD REVIEW QUEUE</p>
+              <h4 id="hodHead">Your request has not reached the HOD yet</h4>
+              <p id="hodText">Submit the registration form and select a faculty guide first. The Internship Cell will notify you when the academic approval is complete.</p>
+              <div class="facts dark-facts">
+                <div><small>REQUEST ID</small><strong id="hodReqId">Not assigned yet</strong></div>
+                <div><small>STATUS</small><strong class="orange-text" id="hodStatus">Not submitted</strong></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">REQUEST SUMMARY</p>
+                  <strong>Submitted details</strong>
+                </div>
+                <span class="pill grey" id="sumPill">Empty</span>
+              </div>
+              <div class="summary">
+                <div><small>STUDENT</small><strong id="sumStudent">Not signed in</strong></div>
+                <div><small>NOMINATION NUMBER</small><strong id="sumNomination">Not added yet</strong></div>
+                <div><small>COMPANY</small><strong id="sumCompany">Not added yet</strong></div>
+                <div><small>INTERNSHIP ROLE</small><strong id="sumRole">Not added yet</strong></div>
+                <div><small>START DATE</small><strong id="sumStart">Not added yet</strong></div>
+                <div><small>END DATE</small><strong id="sumEnd">Not added yet</strong></div>
+                <div><small>FACULTY GUIDE</small><strong id="sumGuide">Not added yet</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Training diary -->
+        <section class="page" id="diary">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow orange">STEP 04 / DOCUMENTATION</p>
+              <h2>Weekly training diary</h2>
+              <p class="lead">Write what you did each week. It will help you in the final report.</p>
+            </div>
+            <span class="pill violet" id="diaryPill">0 weeks logged</span>
+          </div>
+          <div class="two-col wide">
+            <form class="panel" id="diaryForm">
+              <div class="panel-head">
+                <div>
+                  <strong>Log a new week</strong>
+                  <p>Keep it short and honest</p>
+                </div>
+              </div>
+              <label>Week number *
+                <input type="number" id="dWeek" min="1" max="52" placeholder="e.g. 01" required />
+              </label>
+              <label>Weekly learnings *
+                <textarea id="dLearn" rows="4" placeholder="What did you work on this week?" required></textarea>
+              </label>
+              <label>Tools used
+                <input type="text" id="dTools" placeholder="e.g. Excel, Figma, SQL" />
+              </label>
+              <label>Mentor remarks
+                <textarea id="dRemarks" rows="3" placeholder="Feedback from your mentor (optional)"></textarea>
+              </label>
+              <button class="btn-primary full" type="submit">Add diary entry &#8594;</button>
+            </form>
+            <div>
+              <div class="feed-head">
+                <div>
+                  <p class="eyebrow">YOUR TIMELINE</p>
+                  <strong>Recent entries</strong>
+                </div>
+                <span id="feedCount">00 entries</span>
+              </div>
+              <div id="diaryFeed">
+                <p class="empty-note">No entry added yet. Use the form to add your first week.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Completion report -->
+        <section class="page" id="completion">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow orange">STEP 05/ WRAP-UP</p>
+              <h2>Finish strong</h2>
+              <p class="lead">Upload your completion certificate after the internship and check your summary.</p>
+            </div>
+            <span class="pill grey" id="compPill">Not complete</span>
+          </div>
+          <div class="two-col">
+            <div class="panel">
+              <span class="big-star">*</span>
+              <p class="eyebrow">FINAL CERTIFICATE</p>
+              <h4>Upload your certificate</h4>
+              <p>Your completion certificate will be checked by the Internship Cell and added to your final record.</p>
+              <div class="drop">
+                <input type="file" id="certFile" accept=".pdf,.jpg,.jpeg,.png" hidden />
+                <span class="up-icon">&#8593;</span>
+                <strong>Upload completion certificate</strong>
+                <span>PDF, JPG or PNG</span>
+                <small id="certName">No file selected</small>
+              </div>
+              <button class="btn-ghost" id="certBrowse" type="button">Choose file</button>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <strong>Final report summary</strong>
+              </div>
+              <div class="mini-cards">
+                <div><strong id="sumDuration">--</strong><span>Total duration</span></div>
+                <div><strong class="orange-text">Not complete</strong><span>Overall status</span></div>
+                <div><strong id="sumEntries">00</strong><span>Diary entries</span></div>
+              </div>
+              <div class="highlight">
+                <span>*</span>
+                <div>
+                  <small>LEARNING HIGHLIGHTS</small>
+                  <p id="sumHighlight">Your highlights will appear here after you add diary entries.</p>
+                </div>
+              </div>
+              <div class="sum-foot">
+                <span>Last updated: not yet</span>
+                <button class="btn-ghost" data-go="diary">Update diary &#8594;</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="script.js"></script>
+</body>
+</html>
